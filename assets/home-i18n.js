@@ -91,6 +91,75 @@
       heroBtns[1].appendChild(document.createTextNode(' See how it works'));
     }
 
+    // 3b. Hero dashboard illustration (.hero-art)
+    const heroArt = document.querySelector('#inicio .hero-art');
+    if (heroArt) {
+      heroArt.setAttribute('aria-label', 'PerfectFlow dashboard preview');
+      const setLabelKeepingSvg = (el, text) => {
+        if (!el) return;
+        const icon = el.querySelector('svg');
+        el.textContent = '';
+        if (icon) el.appendChild(icon);
+        el.appendChild(document.createTextNode(text));
+      };
+      const navItems = heroArt.querySelectorAll('.sidenav .item');
+      setLabelKeepingSvg(navItems[0], 'Home');
+      const aiNavBtn = navItems[1] && navItems[1].querySelector('button');
+      if (aiNavBtn) aiNavBtn.setAttribute('aria-label', 'Learn about PerfectFlow Intelligence');
+      setLabelKeepingSvg(navItems[2], 'Clients');
+      setLabelKeepingSvg(navItems[3], 'Sales');
+      setLabelKeepingSvg(navItems[4], 'Operations');
+      setLabelKeepingSvg(navItems[5], 'Automations');
+      setLabelKeepingSvg(navItems[6], 'Reports');
+
+      setText('.screen-main > h2', 'Hi, Freddy 👋', heroArt);
+      setText('.screen-main > p', "Here's how your business looks today.", heroArt);
+      const kpiLabels = ['Classes this week', 'Active members', 'Monthly sales'];
+      heroArt.querySelectorAll('.kpis .kpi .kpi-label').forEach((el, i) => {
+        if (kpiLabels[i]) setLabelKeepingSvg(el, kpiLabels[i]);
+      });
+
+      const miniAiBtn = heroArt.querySelector('.mini-ai .ai-title button');
+      if (miniAiBtn) miniAiBtn.setAttribute('aria-label', 'Learn about PerfectFlow Intelligence');
+      setText('.mini-ai > p', 'I found 3 opportunities for your business.', heroArt);
+      const aiTasks = [
+        ['✓', ' Follow up with leads'],
+        ['✓', ' Class reminders'],
+        ['↗', ' Review renewals'],
+      ];
+      heroArt.querySelectorAll('.mini-ai .ai-task').forEach((el, i) => {
+        if (!aiTasks[i]) return;
+        el.innerHTML = `<span>${aiTasks[i][0]}</span>${aiTasks[i][1]}`;
+      });
+      setHTML('.mini-ai .ai-input', 'What do you need today? <b>↑</b>', heroArt);
+
+      setText('.mini-chart .chart-head strong', 'Revenue', heroArt);
+      setText('.mini-chart .chart-head span', 'This week⌄', heroArt);
+      const chartSvg = heroArt.querySelector('.mini-chart svg');
+      if (chartSvg) chartSvg.setAttribute('aria-label', 'Illustrative revenue chart');
+      const chartDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      heroArt.querySelectorAll('.mini-chart .chart-labels span').forEach((el, i) => {
+        if (chartDays[i]) el.textContent = chartDays[i];
+      });
+
+      setText('.mini-calendar .chart-head strong', 'Calendar', heroArt);
+      setText('.mini-calendar .chart-head span', 'November 2026', heroArt);
+      const calDays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      heroArt.querySelectorAll('.mini-calendar .cal-days span').forEach((el, i) => {
+        if (calDays[i]) el.textContent = calDays[i];
+      });
+      const calItems = [
+        ['10:00 · Group Pilates', '5 confirmed bookings'],
+        ['16:00 · Private class', '1 pending appointment'],
+      ];
+      heroArt.querySelectorAll('.mini-calendar .cal-item').forEach((el, i) => {
+        if (!calItems[i]) return;
+        setText('strong', calItems[i][0], el);
+        setText('small', calItems[i][1], el);
+      });
+      setText('.demo-note', 'Intelligence preview · Sample data', heroArt);
+    }
+
     // 4. Customer stories
     setText('#clientes .story-heading .eyebrow', 'CUSTOMER STORIES');
     setHTML('#stories-title', 'Real businesses.<br>Real stories.');
@@ -194,6 +263,41 @@
     }
     setText('#app .app-copy a.btn', 'Download on the App Store →');
     setText('#app .phone-note', 'Preview of the mobile experience');
+    const secPhone = document.querySelector('#app .phone-secondary');
+    if (secPhone) {
+      setText('.phone-content > small', 'My space', secPhone);
+      setText('.phone-content > h3', 'My classes', secPhone);
+      const cardSmalls = secPhone.querySelectorAll('.phone-card small');
+      if (cardSmalls[0]) cardSmalls[0].textContent = 'My package';
+      setText('.phone-card strong', '4 sessions', secPhone);
+      if (cardSmalls[1]) cardSmalls[1].textContent = '2 remaining';
+      setText('h4', 'Next booking', secPhone);
+      setText('.phone-row b', 'Thursday, 10:00', secPhone);
+      setText('.phone-row small', 'Group Pilates', secPhone);
+      setText('.phone-button', 'Book class', secPhone);
+    }
+    const priPhone = document.querySelector('#app .phone-primary');
+    if (priPhone) {
+      setText('.phone-content > small', 'Your business today', priPhone);
+      setText('.phone-content > h3', 'Hi, Freddy.', priPhone);
+      const cardSmalls = priPhone.querySelectorAll('.phone-card small');
+      if (cardSmalls[0]) cardSmalls[0].textContent = 'Next activity';
+      if (cardSmalls[1]) cardSmalls[1].textContent = '5 confirmed attendees';
+      setText('h4', 'Your day', priPhone);
+      const rows = priPhone.querySelectorAll('.phone-row');
+      if (rows[0]) {
+        setText('b', '10:00 · Group class', rows[0]);
+        setText('small', '5 attendees', rows[0]);
+      }
+      if (rows[1]) {
+        setText('b', '16:00 · Follow-up', rows[1]);
+        setText('small', '2 pending tasks', rows[1]);
+      }
+      const pAiBtn = priPhone.querySelector('.phone-ai button');
+      if (pAiBtn) pAiBtn.setAttribute('aria-label', 'Learn about PerfectFlow Intelligence');
+      setText('.phone-ai p', 'What do you need today?', priPhone);
+      setText('.phone-ai > span', 'Ask me… ↑', priPhone);
+    }
 
     // 10. Connections (#integraciones)
     setText('#integraciones .eyebrow', 'ALL CONNECTED');
