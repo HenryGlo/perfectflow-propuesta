@@ -260,13 +260,21 @@
       'We started with PerfectFlow from day one, and it let us launch completely organized. Clients buy their packages and book classes seamlessly.',
       'Before PerfectFlow, we handled communication, feedback, and lead capture manually. Now everything flows cleanly in one place.',
     ];
+    const storyFull = [
+      `<p>Before using PerfectFlow, we didn't have a CRM and we were losing our sales-cycle databases. We couldn't follow up on leads or keep a clear view of won and lost opportunities.</p><p>What we value most is how the team adapted the CRM to the way we actually work — especially from mobile, which is what we use most. They added tags and built features like automated birthday emails for our students, tailored to our business model.</p><p>The team has been remarkably patient and proactive with our requests, and we've had plenty. They also guided us in adapting our workflows for our European Union operations, always with the best attitude toward our questions and suggestions.</p><p>Best of all is the response time — it's outstanding. In past experiences with other tech companies and developers, delivery delays hurt our goals. With PerfectFlow we've gotten fast answers and support we truly value.</p>`,
+      `<p>Before PerfectFlow (Hitech), at Feet&amp;Shoes we tracked everything manually and each branch worked differently: some used Excel, others kept handwritten records. That made it hard to find studies, orthotic insoles, and patient history, especially when someone visited a different city.</p><p>With the system, we can share and look up records across all our branches and partners. If a patient has a new study, an adjustment, or a new insole, we can see it right away without messaging other branches. It has made day-to-day management dramatically easier.</p><p>The email marketing module has also been huge for us — now we can edit campaigns ourselves for birthdays, promotions, and new launches. The system has evolved alongside us and adapts to what we need as we grow.</p><p>Working with the team has been rewarding from day one. They listened to our ideas and needs, guided us through development and rollout, and stay on top of every update. They are reliable, professional, and explain everything clearly. That trust makes us excited to keep building new features together. We recommend them 100%.</p>`,
+      `<p>At Lumavitae we started with PerfectFlow from day one, which let us launch completely organized. What helps us most is that clients can buy packages, book, and cancel classes on their own — without waiting for us to reply on WhatsApp. They can even buy while we're asleep! That frees up so much time, and we can check sales summaries anytime.</p><p>The team's support has been outstanding. The platform has adapted to our needs as the studio grows, and we've loved the visual improvements.</p>`,
+      `<p>Before PerfectFlow, at Oldtape we managed communication, feedback, and lead capture manually, without clear structure or direction. The project started organically and that's how we handled our processes early on.</p><p>What has been most useful in PerfectFlow so far is connecting our website with email and our payment platform. That integration has streamlined payment options, replies, and follow-ups.</p><p>Throughout implementation, my experience with the team has been very positive: they are professional, skilled, and inspire me to keep refining and optimizing my workflows.</p>`,
+    ];
     document.querySelectorAll('#clientes .story-panel').forEach((panel, i) => {
       const idx = panel.querySelector('.story-index');
       if (idx) idx.textContent = `STORY 0${i + 1} / 04`;
       const hl = panel.querySelector('.story-highlight');
       if (hl && storyQuotes[i]) hl.textContent = storyQuotes[i];
       const sum = panel.querySelector('.story-full summary');
-      if (sum) sum.innerHTML = 'Read full story (ES) <span aria-hidden="true">↗</span>';
+      if (sum) sum.innerHTML = 'Read full story <span aria-hidden="true">↗</span>';
+      const bq = panel.querySelector('.story-full blockquote');
+      if (bq && storyFull[i]) bq.innerHTML = storyFull[i];
     });
 
     // 5. Features (#producto)
