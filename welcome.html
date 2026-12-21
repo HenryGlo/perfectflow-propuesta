@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Welcome to PerfectFlow — Setting up your workspace</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080912;
+      --surface: rgba(18, 20, 36, 0.86);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f7f8fc;
+      --muted: rgba(235, 238, 255, 0.68);
+      --faint: rgba(235, 238, 255, 0.45);
+      --magenta: #d600fe;
+      --violet: #780bfe;
+      --indigo: #3b4bff;
+      --mint: #10b981;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 45% at 50% -8%, rgba(214, 0, 254, 0.22), transparent 65%),
+        radial-gradient(45% 40% at 85% 20%, rgba(74, 20, 254, 0.18), transparent 65%),
+        radial-gradient(40% 35% at 15% 85%, rgba(59, 75, 255, 0.12), transparent 70%);
+    }
+    header {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--magenta), var(--indigo));
+      box-shadow: 0 0 18px rgba(214, 0, 254, 0.7);
+    }
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .lang-pill button {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font: 600 12px/1 inherit;
+      transition: background 0.18s, color 0.18s;
+    }
+    .lang-pill button.is-active {
+      background: #fff;
+      color: #0b0d18;
+    }
+    .lang-pill svg { width: 15px; height: 15px; border-radius: 50%; }
+
+    main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px 56px;
+    }
+    .card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 44px 40px 38px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    @media (max-width: 560px) {
+      .card { padding: 32px 22px 28px; border-radius: 22px; }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .badge i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+    }
+    h1 {
+      margin: 22px 0 12px;
+      font-size: clamp(28px, 4.4vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .grad {
+      background: linear-gradient(95deg, #f580ff 0%, #c084fc 45%, #818cf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+    .steps {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 28px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .step.is-active {
+      border-color: rgba(214, 0, 254, 0.38);
+      background: rgba(120, 11, 254, 0.09);
+    }
+    .step.is-done {
+      border-color: rgba(16, 185, 129, 0.28);
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .step-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+    .step.is-done .step-ico {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+    .step.is-active .step-ico {
+      background: rgba(214, 0, 254, 0.2);
+      color: #f0abfc;
+    }
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(240, 171, 252, 0.3);
+      border-top-color: #f0abfc;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .step b { display: block; font-size: 14.5px; font-weight: 650; margin-bottom: 3px; }
+    .step span { display: block; font-size: 13.2px; color: var(--muted); line-height: 1.48; }
+
+    .ready-box {
+      display: none;
+      margin: 0 0 24px;
+      padding: 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(214, 0, 254, 0.14), rgba(59, 75, 255, 0.14));
+      border: 1px solid rgba(214, 0, 254, 0.42);
+      text-align: center;
+    }
+    .ready-box.is-open { display: block; }
+    .ready-domain {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(8, 9, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      color: #e9d5ff;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: #fff;
+      background: linear-gradient(95deg, var(--magenta), var(--violet) 52%, var(--indigo));
+      box-shadow: 0 12px 32px rgba(120, 11, 254, 0.42);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 16px 38px rgba(120, 11, 254, 0.56); }
+
+    .reassure {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      text-align: center;
+    }
+    .reassure a { color: #d8b4fe; text-decoration: none; font-weight: 600; }
+    .reassure a:hover { text-decoration: underline; }
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px 28px;
+      font-size: 12.5px;
+      color: var(--faint);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="/">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>PerfectFlow</span>
+    </a>
+    <div class="lang-pill" role="group" aria-label="Language">
+      <button type="button" data-lang-choice="es" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#AA151B"/><rect y="6" width="24" height="12" fill="#F1BF00"/></svg>
+        <span>ES</span>
+      </button>
+      <button type="button" data-lang-choice="en" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#012169"/><path d="M0 0l24 24M24 0L0 24" stroke="#fff" stroke-width="5"/><path d="M0 0l24 24M24 0L0 24" stroke="#C8102E" stroke-width="2.5"/><path d="M12 0v24M0 12h24" stroke="#fff" stroke-width="7"/><path d="M12 0v24M0 12h24" stroke="#C8102E" stroke-width="4"/></svg>
+        <span>EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-live="polite">
+      <span class="badge"><i></i> <span id="t-badge">Payment confirmed</span></span>
+      <h1 id="t-title">Welcome to <span class="grad">PerfectFlow.</span></h1>
+      <p class="lead" id="t-lead">We are spinning up your private workspace right now. This usually takes 2 to 3 minutes — as soon as it is ready, you will receive an email with your private URL and setup instructions.</p>
+
+      <div class="ready-box" id="ready-box">
+        <div class="ready-domain" id="ready-domain"></div>
+        <a class="cta-btn" id="ready-cta" href="#">Launch your PerfectFlow →</a>
+      </div>
+
+      <div class="steps">
+        <div class="step is-done" id="step-1">
+          <div class="step-ico">✓</div>
+          <div>
+            <b id="t-s1-title">Subscription activated</b>
+            <span id="t-s1-desc">Your payment was confirmed securely via Stripe.</span>
+          </div>
+        </div>
+        <div class="step is-active" id="step-2">
+          <div class="step-ico" id="step-2-ico"><span class="spinner" aria-hidden="true"></span></div>
+          <div>
+            <b id="t-s2-title">Spinning up your private workspace</b>
+            <span id="t-s2-desc">Configuring your subdomain, isolated database, and interactive setup assistant.</span>
+          </div>
+        </div>
+        <div class="step" id="step-3">
+          <div class="step-ico" id="step-3-ico">3</div>
+          <div>
+            <b id="t-s3-title">Welcome email with your setup link</b>
+            <span id="t-s3-desc">We will send your private link straight to your inbox so you can create your account and tailor your CRM in minutes.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reassure" id="t-reassure">
+        You can stay on this page or close it safely — your setup link will arrive in your inbox automatically. Need anything? Email us at <a href="mailto:info@perfectflow.cloud">info@perfectflow.cloud</a>.
+      </div>
+    </section>
+  </main>
+
+  <footer>© Code Flakes LLC · PerfectFlow</footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const COPY = {
+        en: {
+          pageTitle: 'Welcome to PerfectFlow — Setting up your workspace',
+          badge: 'Payment confirmed',
+          badgeReady: 'Workspace ready',
+          title: 'Welcome to <span class="grad">PerfectFlow.</span>',
+          titleReady: 'Your PerfectFlow is <span class="grad">ready.</span>',
+          lead: 'We are spinning up your private workspace right now. This usually takes 2 to 3 minutes — as soon as it is ready, you will receive an email with your private URL and setup instructions.',
+          leadReady: 'Everything is live and waiting for you. Click below to create your admin account and launch the guided setup assistant — we also sent this link to your inbox.',
+          s1t: 'Subscription activated',
+          s1d: 'Your payment was confirmed securely via Stripe.',
+          s2t: 'Spinning up your private workspace',
+          s2tReady: 'Private workspace provisioned',
+          s2d: 'Configuring your subdomain, isolated database, and interactive setup assistant.',
+          s2dReady: 'Your private subdomain and setup assistant are live.',
+          s3t: 'Welcome email with your setup link',
+          s3tReady: 'Welcome email sent',
+          s3d: 'We will send your private link straight to your inbox so you can create your account and tailor your CRM in minutes.',
+          s3dReady: 'Check your inbox anytime for your private workspace link.',
+          cta: 'Launch setup assistant →',
+          reassure: 'You can stay on this page or close it safely — your setup link will arrive in your inbox automatically. Need anything? Email us at <a href="mailto:info@perfectflow.cloud">info@perfectflow.cloud</a>.',
+        },
+        es: {
+          pageTitle: 'Bienvenido a PerfectFlow — Preparando tu espacio',
+          badge: 'Pago confirmado',
+          badgeReady: 'Tu espacio está listo',
+          title: 'Bienvenido a <span class="grad">PerfectFlow.</span>',
+          titleReady: 'Tu PerfectFlow ya está <span class="grad">listo.</span>',
+          lead: 'Estamos levantando tu espacio privado en este momento. Esto toma normalmente de 2 a 3 minutos — apenas quede listo te llegará un correo con tu enlace privado y las instrucciones paso a paso.',
+          leadReady: 'Todo quedó activo y esperándote. Haz clic abajo para crear tu cuenta de administrador y abrir el asistente de configuración — también te enviamos este enlace a tu correo.',
+          s1t: 'Suscripción activada',
+          s1d: 'Tu pago fue confirmado de forma segura con Stripe.',
+          s2t: 'Levantando tu espacio privado',
+          s2tReady: 'Espacio privado creado',
+          s2d: 'Configurando tu subdominio, base de datos aislada y asistente interactivo de configuración.',
+          s2dReady: 'Tu subdominio privado y asistente de configuración ya están activos.',
+          s3t: 'Correo de bienvenida con tu enlace',
+          s3tReady: 'Correo de bienvenida enviado',
+          s3d: 'Te enviaremos el acceso directo a tu correo para que crees tu cuenta y personalices tu CRM en minutos.',
+          s3dReady: 'También tienes el enlace directo guardado en tu bandeja de entrada.',
+          cta: 'Comenzar la configuración →',
+          reassure: 'Puedes esperar aquí o cerrar esta pestaña con tranquilidad — el enlace te llegará automáticamente a tu correo. ¿Necesitas ayuda? Escríbenos a <a href="mailto:info@perfectflow.cloud">info@perfectflow.cloud</a>.',
+        },
+      };
+
+      const detectLang = () => {
+        const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+        if (q === 'en' || q === 'es') return q;
+        try {
+          const saved = localStorage.getItem('pf_lang');
+          if (saved === 'en' || saved === 'es') return saved;
+        } catch (_) {}
+        return (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+      };
+
+      const lang = detectLang();
+      const t = COPY[lang];
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+      const byId = (id) => document.getElementById(id);
+
+      const renderCopy = (ready) => {
+        byId('t-badge').textContent = ready ? t.badgeReady : t.badge;
+        byId('t-title').innerHTML = ready ? t.titleReady : t.title;
+        byId('t-lead').textContent = ready ? t.leadReady : t.lead;
+        byId('t-s1-title').textContent = t.s1t;
+        byId('t-s1-desc').textContent = t.s1d;
+        byId('t-s2-title').textContent = ready ? t.s2tReady : t.s2t;
+        byId('t-s2-desc').textContent = ready ? t.s2dReady : t.s2d;
+        byId('t-s3-title').textContent = ready ? t.s3tReady : t.s3t;
+        byId('t-s3-desc').textContent = ready ? t.s3dReady : t.s3d;
+        byId('ready-cta').textContent = t.cta;
+        byId('t-reassure').innerHTML = t.reassure;
+      };
+      renderCopy(false);
+
+      document.querySelectorAll('[data-lang-choice]').forEach((btn) => {
+        const c = btn.dataset.langChoice;
+        btn.classList.toggle('is-active', c === lang);
+        btn.setAttribute('aria-pressed', String(c === lang));
+        btn.addEventListener('click', () => {
+          if (c === lang) return;
+          try { localStorage.setItem('pf_lang', c); } catch (_) {}
+          const u = new URL(location.href);
+          u.searchParams.set('lang', c);
+          location.href = u.toString();
+        });
+      });
+
+      const sessionId = (new URLSearchParams(location.search).get('session_id') || '').trim();
+      if (!sessionId.startsWith('cs_')) return;
+
+      let attempts = 0;
+      const poll = async () => {
+        attempts += 1;
+        try {
+          const res = await fetch(
+            'https://codeflakes.perfectflow.cloud/api/v1/billing/checkout_status?session_id=' +
+              encodeURIComponent(sessionId),
+            { mode: 'cors' }
+          );
+          if (res.ok) {
+            const data = await res.json();
+            if (data.status === 'ready' && data.setup_url) {
+              byId('step-2').className = 'step is-done';
+              byId('step-2-ico').textContent = '✓';
+              byId('step-3').className = 'step is-done';
+              byId('step-3-ico').textContent = '✓';
+              byId('ready-domain').textContent = data.domain || data.setup_url;
+              byId('ready-cta').setAttribute('href', data.setup_url);
+              byId('ready-box').classList.add('is-open');
+              renderCopy(true);
+              return;
+            }
+          }
+        } catch (_) {}
+        if (attempts < 60) setTimeout(poll, 5000);
+      };
+      setTimeout(poll, 2500);
+    })();
+  </script>
+</body>
+</html>
