@@ -55,11 +55,20 @@
   };
   $$('.lang button').forEach(b => b.addEventListener('click', () => {
     setLang(b.id);
+    try { localStorage.setItem('pf_lang', b.id); } catch (_) {}
     const u = new URL(location.href);
-    b.id === 'en' ? u.searchParams.set('lang', 'en') : u.searchParams.delete('lang');
+    u.searchParams.set('lang', b.id);
     history.replaceState(null, '', u);
   }));
-  if (new URLSearchParams(location.search).get('lang') === 'en') setLang('en');
+  const qLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  let savedLang = null;
+  try { savedLang = localStorage.getItem('pf_lang'); } catch (_) {}
+  const initialLang = (qLang === 'en' || qLang === 'es')
+    ? qLang
+    : (savedLang === 'en' || savedLang === 'es')
+      ? savedLang
+      : ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en');
+  if (initialLang === 'en') setLang('en');
 
   /* ---------- reveal, header, buy bar ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
