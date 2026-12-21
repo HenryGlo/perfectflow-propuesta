@@ -309,6 +309,28 @@
       if (tabLabels[i]) btn.textContent = tabLabels[i];
     });
 
+    translateTextNodes(document.querySelector('#intelligence'), {
+      'Habla como tu negocio.': 'Speaks like your business.',
+      'Tu tono, tus precios y tus respuestas de siempre, en cada canal.':
+        'Your tone, your pricing, and your answers — across every channel.',
+      'Etiqueta cada conversación.': 'Tags every conversation.',
+      'Prospecto, cliente, reclamo o colaboración, sin hacerlo a mano.':
+        'Lead, client, support, or partnership — zero manual sorting.',
+      'Acompañamiento humano.': 'Real human support.',
+      'Un equipo real a tu lado, desde la configuración hasta cada nueva etapa de tu negocio.':
+        'A real team by your side, from setup to every new stage of your growth.',
+    });
+    translateTextNodes(document.querySelector('#clientes'), {
+      'Experiencias compartidas por nuestros clientes.': 'Stories shared by our customers.',
+    });
+    translateTextNodes(document.body, {
+      'Descárgalo en el': 'Download on the',
+      'Disponible en': 'Get it on',
+    });
+    const calDays = document.querySelectorAll('#inicio .hero-art .cal-days span, #inicio .hero-art .week span');
+    const enDays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    if (calDays.length === 7) calDays.forEach((el, i) => { el.textContent = enDays[i]; });
+
     translateTextNodes(document.querySelector('#intelligence .stage-demo'), {
       'SIMULACIÓN DE RESULTADO': 'SIMULATED RESULT',
       'Revisa, ajusta o envía tal cual…': 'Review, tweak, or send as-is…',
