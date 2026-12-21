@@ -542,7 +542,22 @@
   const lang = detectLang();
   if (lang === 'en') applyEnglish();
 
-  // Wire up in-page ES / EN switcher buttons
+  // Wire up pill ES / EN switcher buttons (header + mobile)
+  document.querySelectorAll('[data-lang-choice]').forEach((btn) => {
+    const choice = btn.dataset.langChoice;
+    const active = choice === lang;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+    btn.addEventListener('click', () => {
+      if (choice === lang) return;
+      try { localStorage.setItem('pf_lang', choice); } catch (_) {}
+      const url = new URL(location.href);
+      url.searchParams.set('lang', choice);
+      location.href = url.toString();
+    });
+  });
+
+  // Wire up footer text toggle link
   document.querySelectorAll('[data-lang-toggle]').forEach((el) => {
     const target = lang === 'en' ? 'es' : 'en';
     el.textContent = target === 'es' ? (el.dataset.labelEs || 'ES') : (el.dataset.labelEn || 'EN');
