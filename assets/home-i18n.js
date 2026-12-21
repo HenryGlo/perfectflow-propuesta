@@ -261,7 +261,19 @@
     if (appPs[1]) {
       appPs[1].textContent = 'One app that adapts to your business — not a separate app for every industry.';
     }
-    setText('#app .app-copy a.btn', 'Download on the App Store →');
+    document.querySelectorAll('.store-badges').forEach((el) => {
+      el.setAttribute('aria-label', 'Download the PerfectFlow app');
+    });
+    document.querySelectorAll('.store-badge[data-store="apple"]').forEach((el) => {
+      el.setAttribute('aria-label', 'Download on the App Store');
+      const sm = el.querySelector('small');
+      if (sm) sm.textContent = 'Download on the';
+    });
+    document.querySelectorAll('.store-badge[data-store="google"]').forEach((el) => {
+      el.setAttribute('aria-label', 'Get it on Google Play');
+      const sm = el.querySelector('small');
+      if (sm) sm.textContent = 'Get it on';
+    });
     setText('#app .phone-note', 'Preview of the mobile experience');
     const secPhone = document.querySelector('#app .phone-secondary');
     if (secPhone) {
