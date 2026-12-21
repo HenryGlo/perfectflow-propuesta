@@ -309,6 +309,11 @@
       if (tabLabels[i]) btn.textContent = tabLabels[i];
     });
 
+    translateTextNodes(document.querySelector('#intelligence .stage-demo'), {
+      'SIMULACIÓN DE RESULTADO': 'SIMULATED RESULT',
+      'Revisa, ajusta o envía tal cual…': 'Review, tweak, or send as-is…',
+    });
+
     const paintEnglishDemo = (idx) => {
       const d = DEMOS_EN[((idx % DEMOS_EN.length) + DEMOS_EN.length) % DEMOS_EN.length];
       if (!d) return;
@@ -332,15 +337,28 @@
       setText('.result-foot', d.foot);
     };
 
-    // Sync whenever the inline deck script updates #deck-count
+    // Sync on initial load, on button clicks, and whenever the inline 5.5s timer rotates cases
     const deckCount = document.querySelector('#deck-count');
+    const demoPrompt = document.querySelector('#demo-prompt');
     if (deckCount) {
+      let painting = false;
       const syncFromCount = () => {
+        if (painting) return;
         const num = parseInt((deckCount.textContent || '1').split('/')[0], 10);
-        if (!Number.isNaN(num) && num >= 1) paintEnglishDemo(num - 1);
+        if (!Number.isNaN(num) && num >= 1) {
+          painting = true;
+          paintEnglishDemo(num - 1);
+          painting = false;
+        }
       };
       syncFromCount();
       new MutationObserver(syncFromCount).observe(deckCount, { childList: true, characterData: true, subtree: true });
+      if (demoPrompt) {
+        new MutationObserver(syncFromCount).observe(demoPrompt, { childList: true, characterData: true, subtree: true });
+      }
+      document.querySelectorAll('#intelligence [data-case], #deck-prev, #deck-next').forEach((btn) => {
+        btn.addEventListener('click', () => setTimeout(syncFromCount, 0));
+      });
     }
 
     // 7. Industries (#soluciones)
