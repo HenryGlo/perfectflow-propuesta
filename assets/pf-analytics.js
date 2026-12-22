@@ -20,6 +20,10 @@
   const VERTICALS = ['pilates', 'academias', 'servicios', 'creadores', 'landing-incluida'];
 
   function getLang() {
+    try {
+      const qLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+      if (qLang === 'en' || qLang === 'es') return qLang;
+    } catch (_) {}
     const htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
     if (htmlLang.startsWith('en')) return 'en';
     if (htmlLang.startsWith('es')) return 'es';
