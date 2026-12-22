@@ -242,7 +242,7 @@
             </div>
             <div class="sub-wrap">
               <span class="sub-pre">https://</span>
-              <input id="in-sub" class="sub-in" type="text" required minlength="3" maxlength="40" pattern="[a-z0-9](?:[a-z0-9-]*[a-z0-9])?" autocapitalize="off" spellcheck="false" placeholder="acme-studio" />
+              <input id="in-sub" class="sub-in" type="text" required minlength="3" maxlength="40" pattern="[a-z0-9]+(-[a-z0-9]+)*" autocapitalize="off" spellcheck="false" placeholder="acme-studio" />
               <span class="sub-suf">.perfectflow.cloud</span>
             </div>
           </div>
@@ -287,6 +287,7 @@
           h1: 'Let\'s name your <span class="gradient">workspace.</span>',
           h1Ready: 'Your PerfectFlow is <span class="gradient">ready.</span>',
           lead: 'Your subscription is active. Tell us your name and business name so we can spin up your private PerfectFlow address in ~2 minutes.',
+          leadReady: 'Your private cloud workspace is live. Set your admin password and tailor your CRM in minutes.',
           backupT: 'Backed up in your inbox',
           backupD: 'We also emailed you a private link to this page. If you close this tab, you can pick up right where you left off anytime.',
           st1: 'Payment confirmed via Stripe',
@@ -323,6 +324,7 @@
           h1: 'Ponle nombre a tu <span class="gradient">espacio.</span>',
           h1Ready: 'Tu PerfectFlow ya está <span class="gradient">listo.</span>',
           lead: 'Tu suscripción ya está activa. Dinos tu nombre y el de tu negocio para levantar tu dirección privada de PerfectFlow en ~2 minutos.',
+          leadReady: 'Tu espacio privado en la nube ya está activo. Crea tu contraseña de administrador y configura tu CRM en minutos.',
           backupT: 'Respaldado en tu correo',
           backupD: 'También te enviamos un enlace privado a esta página por correo. Si cierras la pestaña, puedes retomar justo aquí cuando quieras.',
           st1: 'Pago confirmado con Stripe',
@@ -425,6 +427,7 @@
           $('row-st3').className = 'mini-step is-done';
           $('ico-st3').textContent = '✓';
           $('t-h1').innerHTML = t.h1Ready;
+          $('t-lead').textContent = t.leadReady;
         }
       };
 
@@ -501,11 +504,15 @@
                 prefilled = true;
                 if (d.owner_name) $('in-name').value = d.owner_name;
                 if (d.owner_email) $('in-email').value = d.owner_email;
-                if (d.owner_name && d.owner_email) {
+                const emailLocal = (d.owner_email || '').split('@')[0].toLowerCase();
+                const looksLikeRealName = Boolean(d.owner_name && d.owner_name.trim().toLowerCase() !== emailLocal);
+                if (looksLikeRealName && d.owner_email) {
                   $('id-pill-name').textContent = d.owner_name;
                   $('id-pill-email').textContent = d.owner_email;
                   $('identity-pill').hidden = false;
                   $('identity-inputs').hidden = true;
+                } else if (!looksLikeRealName) {
+                  $('in-name').value = '';
                 }
                 if (d.business_name && d.business_name !== d.owner_name) $('in-biz').value = d.business_name;
                 if (d.suggested_subdomain) {
