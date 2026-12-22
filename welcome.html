@@ -77,6 +77,19 @@
     }
     @media (max-width: 560px) { .claim-card { padding: 26px 20px; border-radius: 22px; } }
 
+    .identity-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 15px; margin-bottom: 16px; border-radius: 14px;
+      background: #ffffff; border: 1.5px solid #e4dff2;
+    }
+    .identity-pill[hidden], .identity-inputs[hidden] { display: none; }
+    .identity-pill-info { min-width: 0; }
+    .identity-pill-info strong { display: block; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+    .identity-pill-info span { display: block; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+    .identity-edit {
+      flex-shrink: 0; border: 1px solid #dfdbea; background: #faf9fc; color: var(--violet);
+      border-radius: 9px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
     .field { margin-bottom: 16px; }
@@ -199,14 +212,23 @@
         <!-- Stage 1: Name, Email, Business Name, Subdomain -->
         <form id="view-form" style="display:none">
           <div class="err-msg" id="err-box" role="alert"></div>
-          <div class="field-row">
-            <div class="field">
-              <label for="in-name" id="l-name">Your full name</label>
-              <input id="in-name" class="pf-in" type="text" required autocomplete="name" placeholder="Alex Rivera" />
+          <div class="identity-pill" id="identity-pill" hidden>
+            <div class="identity-pill-info">
+              <strong id="id-pill-name"></strong>
+              <span id="id-pill-email"></span>
             </div>
-            <div class="field">
-              <label for="in-email" id="l-email">Your email</label>
-              <input id="in-email" class="pf-in" type="email" required autocomplete="email" placeholder="alex@company.com" />
+            <button type="button" class="identity-edit" id="btn-edit-id">Edit</button>
+          </div>
+          <div class="identity-inputs" id="identity-inputs">
+            <div class="field-row">
+              <div class="field">
+                <label for="in-name" id="l-name">Your full name</label>
+                <input id="in-name" class="pf-in" type="text" required autocomplete="name" placeholder="Alex Rivera" />
+              </div>
+              <div class="field">
+                <label for="in-email" id="l-email">Your email</label>
+                <input id="in-email" class="pf-in" type="email" required autocomplete="email" placeholder="alex@company.com" />
+              </div>
             </div>
           </div>
           <div class="field">
@@ -274,6 +296,7 @@
           waitP: 'Just a moment while Stripe confirms your checkout session.',
           lName: 'Your full name',
           lEmail: 'Your email',
+          editId: 'Edit',
           lBiz: 'Business name',
           lSub: 'Your PerfectFlow address',
           availOk: '✓ Available',
@@ -309,6 +332,7 @@
           waitP: 'Un segundo mientras Stripe confirma tu sesión de pago.',
           lName: 'Tu nombre completo',
           lEmail: 'Tu correo',
+          editId: 'Editar',
           lBiz: 'Nombre de tu negocio',
           lSub: 'Tu dirección de PerfectFlow',
           availOk: '✓ Disponible',
@@ -357,6 +381,12 @@
       $('t-wait-p').textContent = t.waitP;
       $('l-name').textContent = t.lName;
       $('l-email').textContent = t.lEmail;
+      $('btn-edit-id').textContent = t.editId;
+      $('btn-edit-id').addEventListener('click', () => {
+        $('identity-pill').hidden = true;
+        $('identity-inputs').hidden = false;
+        $('in-name').focus();
+      });
       $('l-biz').textContent = t.lBiz;
       $('l-sub').textContent = t.lSub;
       $('btn-submit').textContent = t.btn;
@@ -471,6 +501,12 @@
                 prefilled = true;
                 if (d.owner_name) $('in-name').value = d.owner_name;
                 if (d.owner_email) $('in-email').value = d.owner_email;
+                if (d.owner_name && d.owner_email) {
+                  $('id-pill-name').textContent = d.owner_name;
+                  $('id-pill-email').textContent = d.owner_email;
+                  $('identity-pill').hidden = false;
+                  $('identity-inputs').hidden = true;
+                }
                 if (d.business_name && d.business_name !== d.owner_name) $('in-biz').value = d.business_name;
                 if (d.suggested_subdomain) {
                   $('in-sub').value = d.suggested_subdomain;
