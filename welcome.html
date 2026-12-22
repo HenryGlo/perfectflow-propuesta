@@ -156,6 +156,9 @@
     }
     .foot { text-align: center; padding: 24px 6%; font-size: 13px; color: var(--soft); border-top: 1px solid var(--line); background: #fff; }
   </style>
+<!-- Google tag (gtag.js) + PerfectFlow Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WT4PB83M44"></script>
+<script defer src="assets/pf-analytics.js?v=1"></script>
 </head>
 <body>
   <header class="hdr">
@@ -476,6 +479,15 @@
         checkTimer = setTimeout(() => checkSubdomain(s), 300);
       });
 
+      const trackOnce = (evt, key, params) => {
+        const storageKey = `pf_ga_${evt}_${key}`;
+        try {
+          if (sessionStorage.getItem(storageKey)) return;
+          sessionStorage.setItem(storageKey, '1');
+        } catch (_) {}
+        if (typeof window.pfTrack === 'function') window.pfTrack(evt, params || {});
+      };
+
       const sessionId = (new URLSearchParams(location.search).get('session_id') || '').trim();
       if (!sessionId.startsWith('cs_')) {
         showView('wait');
@@ -484,6 +496,7 @@
         $('view-wait').querySelector('.state-badge').textContent = '✉';
         return;
       }
+      trackOnce('checkout_returned', sessionId, { checkout_mode: sessionId.startsWith('cs_test_') ? 'sandbox' : 'live' });
 
       let prefilled = false;
       let pollCount = 0;
@@ -534,6 +547,7 @@
             if (d.status === 'ready' && d.setup_url) {
               $('p3-domain').textContent = d.domain ? `https://${d.domain}` : d.setup_url;
               $('p3-cta').setAttribute('href', d.setup_url);
+              trackOnce('workspace_ready', sessionId, { checkout_mode: sessionId.startsWith('cs_test_') ? 'sandbox' : 'live' });
               showView('ready');
               return;
             }
@@ -573,9 +587,11 @@
             btn.textContent = t.btn;
             return;
           }
+          trackOnce('workspace_claimed', sessionId, { checkout_mode: sessionId.startsWith('cs_test_') ? 'sandbox' : 'live' });
           if (d.status === 'ready' && d.setup_url) {
             $('p3-domain').textContent = `https://${d.domain}`;
             $('p3-cta').setAttribute('href', d.setup_url);
+            trackOnce('workspace_ready', sessionId, { checkout_mode: sessionId.startsWith('cs_test_') ? 'sandbox' : 'live' });
             showView('ready');
           } else {
             $('t-p2-h').textContent = t.p2h(payload.business_name);
@@ -589,6 +605,15 @@
           errBox.classList.add('on');
           btn.disabled = false;
           btn.textContent = t.btn;
+        }
+      });
+
+      $('p3-cta').addEventListener('click', () => {
+        if (typeof window.pfTrack === 'function') {
+          window.pfTrack('workspace_launch_click', {
+            cta_location: 'welcome_ready',
+            transport_type: 'beacon',
+          });
         }
       });
 
