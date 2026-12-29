@@ -453,7 +453,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
     
     <h1 class="rv">Privacy policy</h1>
     <p class="stand rv">PerfectFlow is a modular ERP/CRM for small and medium businesses, built and operated by Code Flakes LLC. This policy describes what data PerfectFlow stores and processes, including the data used by its social media integrations for account connection, analytics, content publishing and customer messaging, and how we measure, in aggregate, the use of the service itself.</p>
-    <p class="meta rv">Last updated: <time datetime="2026-10-27"><strong>October 27, 2026</strong></time></p>
+    <p class="meta rv">Last updated: <time datetime="2026-12-28"><strong>December 28, 2026</strong></time></p>
     
   </div>
 </section>
@@ -502,10 +502,10 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
             <li><strong>PerfectFlow Lite.</strong> Several companies are hosted on one server and one database. Each company's records carry their own identifier, and the system filters <em>every</em> query by it automatically, so each company reaches only its own data. Each also signs in through its own subdomain.</li>
           </ul>
           <p>Either way, your company's data — including the social media accounts you connect and the posts you schedule — stays separate from every other client's.</p>
-          <p>That instance runs on <strong>DigitalOcean</strong> infrastructure: servers, a database cluster and private object storage. <strong>The region is chosen when you sign up and does not change afterwards:</strong></p>
+          <p>That instance runs on <strong>DigitalOcean</strong> and <strong>Hetzner Online GmbH</strong> infrastructure: application servers (on DigitalOcean or Hetzner), a managed database cluster and private object storage (on DigitalOcean). <strong>The region is chosen when you sign up and does not change afterwards:</strong></p>
           <ul>
-            <li><strong>Clients in the European Economic Area:</strong> the whole architecture — server, database, storage and automation engine — in <strong>Frankfurt (Germany)</strong>, inside the EEA.</li>
-            <li><strong>All other clients:</strong> a <strong>United States</strong> region, the one that best fits their location among those available (today, New York).</li>
+            <li><strong>Clients in the European Economic Area:</strong> the whole architecture — server, database, storage and automation engine — in <strong>Germany</strong> (Frankfurt on DigitalOcean and/or Falkenstein or Nuremberg on Hetzner), inside the EEA.</li>
+            <li><strong>All other clients:</strong> a <strong>United States</strong> region, the one that best fits their location among those available (today, New York on DigitalOcean or Ashburn, Virginia, on Hetzner).</li>
           </ul>
           <p>Your instance's region is set when you subscribe, and you can ask us for it at any time. One instance's data is never replicated or copied into another instance's region. The only thing that leaves your instance for ours is the counts and technical reports described in <a href="#uso-servicio">section 10</a>, which contain none of your operational data, and, if you connect Gmail, Google's authorisation, which passes through our instance without staying there (<a href="#google">section 4</a>).</p>
           <p>The only exceptions are the social media and Gmail integrations: CodeFlakes has <strong>a single application registered with Meta, one with TikTok and one with Google</strong>, and every instance connects its accounts through them. Those applications are the channel through which the API calls are made; the data they return is still stored in each client's own instance.</p>
@@ -759,7 +759,8 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
                 <tr><th scope="col">Provider</th><th scope="col">What for</th><th scope="col">Where</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">DigitalOcean</th><td>Servers, database and file storage</td><td>Your instance's region (EU or US)</td></tr>
+                <tr><th scope="row">DigitalOcean</th><td>Servers, managed database and file storage</td><td>Your instance's region (Germany in the EEA, or US)</td></tr>
+                <tr><th scope="row">Hetzner (Hetzner Online GmbH)</th><td>Application servers and automation engine (depending on the instance)</td><td>Your instance's region (Germany — Falkenstein or Nuremberg — in the EEA, or US)</td></tr>
                 <tr><th scope="row">Cloudflare</th><td>DNS resolution of the domain to the server. No proxy: it does not sit in the traffic path</td><td>Global network</td></tr>
                 <tr><th scope="row">GitHub</th><td>Code repository and automated deployment of updates onto the server. Hosts no data from your instance</td><td>United States</td></tr>
               </tbody>
@@ -794,7 +795,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
           <p>The members of Code Flakes who can access those instances <strong>do so from outside the European Economic Area</strong>. They are members of the company itself, not a contracted firm; even so, remote access of this kind <strong>may constitute an international transfer</strong> under Chapter V of the GDPR. We say so plainly because we cannot provide the service without that access.</p>
           <p>The measures we apply: day to day nobody goes in — what connects is the automated deployment system; a team member goes in <strong>only when a problem is blocking the service</strong>, always <strong>through an encrypted VPN</strong> with an exit point in the United States — and the work <strong>runs on the server itself</strong>, with no copies downloaded to local machines. Updates are installed by an automated deployment system (GitHub Actions), which connects to the server from the United States, runs the commands there and extracts no copies.</p>
           <h4>If your company is in the European Economic Area</h4>
-          <p>Your instance is hosted in <strong>Frankfurt (Germany)</strong>, in DigitalOcean's <code>fra1</code> region. What leaves it for the United States, and under which safeguard:</p>
+          <p>Your instance is hosted in <strong>Germany</strong> (managed database and files in Frankfurt, DigitalOcean's <code>fra1</code> region, and application server in Frankfurt on DigitalOcean or in Falkenstein/Nuremberg on Hetzner Online GmbH, always inside the EEA). What leaves it for the United States, and under which safeguard:</p>
           <ul>
             <li><strong>Code Flakes LLC</strong>: the remote support access described above; the technical reports and aggregate counts in <a href="#uso-servicio">section 10</a>, to our base instance in New York; and, if you connect Gmail, Google's authorisation, which passes through that instance without staying there. Code Flakes LLC <strong>is not certified</strong> under the EU-U.S. Data Privacy Framework: the intended instrument is the European Commission's <strong>Standard Contractual Clauses</strong> — module 2 if your company is the controller of the data; module 3 if it is itself a processor for someone else — which we sign as an annex when you ask, under clause 9 of the processing agreement.</li>
             <li><strong>Google</strong>, if you connect Gmail or Google Workspace: the email you send from that account. Google LLC is certified under the <strong>EU-U.S. Data Privacy Framework</strong>; the relationship and its safeguards are those of your own contract with Google.</li>
@@ -831,7 +832,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
         <section id="seguridad">
           <h2>8. Security</h2>
           <p>Access to PerfectFlow and communications with third-party APIs are encrypted in transit using HTTPS. <strong>Authentication tokens used for supported third-party integrations are encrypted at rest.</strong> Each instance is isolated from the others as described in section 2, and administrative access is limited to the CodeFlakes staff who operate the service.</p>
-          <p>The database and its backups are <strong>encrypted at rest</strong> by the hosting provider. Server access uses a cryptographic key, not a password; our staff always connect through an encrypted VPN and only when strictly necessary, and updates are applied by an automated deployment system. The accounts we use to administer the infrastructure — DigitalOcean, Cloudflare and GitHub — use two-factor authentication.</p>
+          <p>The database and its backups are <strong>encrypted at rest</strong> by the hosting provider. Server access uses a cryptographic key, not a password; our staff always connect through an encrypted VPN and only when strictly necessary, and updates are applied by an automated deployment system. The accounts we use to administer the infrastructure — DigitalOcean, Hetzner, Cloudflare and GitHub — use two-factor authentication.</p>
           <p>No system is infallible. If we detect a security breach affecting your instance's data, we will tell you <strong>without undue delay and in accordance with applicable legal and contractual requirements</strong>, by email at your account's contact address, with the information you need to meet your own notification obligations.</p>
         </section>
 

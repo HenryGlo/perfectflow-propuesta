@@ -452,7 +452,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
     
     <h1 class="rv">Subencargados del tratamiento</h1>
     <p class="stand rv">Los proveedores que intervienen en la prestación de PerfectFlow y que pueden tratar datos personales por cuenta de nuestros clientes, conforme al artículo 28 del Reglamento (UE) 2016/679. Esta página es la versión vigente del Anexo III del acuerdo de encargo de tratamiento.</p>
-    <p class="meta rv">Última actualización: <time datetime="2026-10-27"><strong>27 de octubre de 2026</strong></time></p>
+    <p class="meta rv">Última actualización: <time datetime="2026-12-28"><strong>28 de diciembre de 2026</strong></time></p>
     
   </div>
 </section>
@@ -477,14 +477,15 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
 
         <section id="permanentes">
           <h2>2. Subencargados permanentes</h2>
-          <p><strong>Son sólo los que hacen que el servicio exista.</strong> Nosotros ponemos el CRM y la conexión con tus cuentas; no ponemos las cuentas de los servicios con los que operas. Por eso esta lista es corta y no crece cuando activas un módulo nuevo. Los dos primeros sostienen tu instancia; el tercero la mantiene actualizada.</p>
+          <p><strong>Son sólo los que hacen que el servicio exista.</strong> Nosotros ponemos el CRM y la conexión con tus cuentas; no ponemos las cuentas de los servicios con los que operas. Por eso esta lista es corta y no crece cuando activas un módulo nuevo. Los tres primeros sostienen tu instancia; el cuarto la mantiene actualizada.</p>
           <div class="dtable-wrap">
             <table class="dtable">
               <thead>
                 <tr><th scope="col">Proveedor</th><th scope="col">Para qué</th><th scope="col">Qué datos trata</th><th scope="col">Dónde</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">DigitalOcean</th><td>Servidores, base de datos y almacenamiento de archivos</td><td>Todos los datos de tu instancia</td><td>La región de tu instancia (UE o EE.&nbsp;UU.)</td></tr>
+                <tr><th scope="row">DigitalOcean <span class="muted">(DigitalOcean, LLC)</span></th><td>Servidores, base de datos gestionada y almacenamiento de archivos</td><td>Todos los datos de tu instancia</td><td>La región de tu instancia (Alemania en el EEE, o EE.&nbsp;UU.)</td></tr>
+                <tr><th scope="row">Hetzner <span class="muted">(Hetzner Online GmbH · Alemania)</span></th><td>Servidores de aplicación y motor de automatizaciones (según la instancia)</td><td>Datos de tu instancia en tránsito y en memoria durante la operación del servicio</td><td>La región de tu instancia (Alemania —Falkenstein o Núremberg— en el EEE, o EE.&nbsp;UU.)</td></tr>
                 <tr><th scope="row">Cloudflare</th><td>Resolución DNS de tu dominio hacia tu servidor. Sin proxy: no interviene en el tráfico</td><td>El nombre de dominio consultado; no ve ni almacena contenido</td><td>Red global</td></tr>
                 <tr><th scope="row">GitHub</th><td>Repositorio del código y despliegue automatizado: instala las actualizaciones y ejecuta las migraciones sobre tu servidor</td><td>No aloja datos de tu instancia. Custodia la clave de acceso al servidor y conserva la salida técnica de las órdenes que ejecuta</td><td>Estados Unidos</td></tr>
               </tbody>
@@ -538,15 +539,15 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
 
         <section id="transferencias">
           <h2>6. Región y transferencias internacionales</h2>
-          <p>La región de tu instancia se fija al contratar y no se modifica sin acuerdo escrito. Los datos no se replican a otra región; lo único que sale de ella son los reportes técnicos y los conteos agregados de uso descritos en el apartado 2, que van a nuestra instancia base en Estados Unidos y no contienen los datos de tu operación, y, si conectas Gmail, la autorización de Google, que pasa por esa instancia sin quedarse en ella. <strong>Si tu empresa está establecida en el Espacio Económico Europeo, o tratas datos de personas que se encuentran en él, tu instancia se despliega en Fráncfort (Alemania)</strong>, en la región <code>fra1</code> de DigitalOcean.</p>
-          <p>Si tu empresa está en cualquier otro lugar, tu instancia se despliega en una región de Estados Unidos, la que mejor se ajuste a tu ubicación entre las disponibles (hoy, Nueva York). En ambos casos, toda la arquitectura —servidor, base de datos, archivos y motor de automatizaciones— vive en esa misma región.</p>
-          <p>Code Flakes LLC tiene su sede en <strong>Estados Unidos</strong>. Tu instancia se aloja en Fráncfort, pero <strong>el encargado del tratamiento es una sociedad estadounidense</strong>: ese es el flujo que el acuerdo de encargo tiene que cubrir.</p>
+          <p>La región de tu instancia se fija al contratar y no se modifica sin acuerdo escrito. Los datos no se replican a otra región; lo único que sale de ella son los reportes técnicos y los conteos agregados de uso descritos en el apartado 2, que van a nuestra instancia base en Estados Unidos y no contienen los datos de tu operación, y, si conectas Gmail, la autorización de Google, que pasa por esa instancia sin quedarse en ella. <strong>Si tu empresa está establecida en el Espacio Económico Europeo, o tratas datos de personas que se encuentran en él, tu instancia se despliega en Alemania</strong> (dentro del EEE): la base de datos gestionada y el almacenamiento de archivos en Fráncfort (<code>fra1</code>, DigitalOcean), y el servidor de aplicación en Alemania (Fráncfort en DigitalOcean o Falkenstein/Núremberg en Hetzner Online GmbH).</p>
+          <p>Si tu empresa está en cualquier otro lugar, tu instancia se despliega en una región de Estados Unidos, la que mejor se ajuste a tu ubicación entre las disponibles (hoy, Nueva York en DigitalOcean o Ashburn, Virginia, en Hetzner). En ambos casos, toda la arquitectura —servidor, base de datos, archivos y motor de automatizaciones— vive en esa misma región.</p>
+          <p>Code Flakes LLC tiene su sede en <strong>Estados Unidos</strong>. Tu instancia se aloja en Alemania, pero <strong>el encargado del tratamiento es una sociedad estadounidense</strong>: ese es el flujo que el acuerdo de encargo tiene que cubrir.</p>
           <p>Los miembros de Code Flakes que pueden acceder a tu instancia <strong>lo hacen desde fuera del Espacio Económico Europeo</strong>. Son miembros de Code Flakes LLC, no una empresa contratada, así que no hay subencargo. Eso no cambia lo esencial: quien recibe el acceso es una sociedad establecida fuera del EEE cuyos miembros acceden también desde fuera de él, y un acceso remoto así <strong>puede constituir una transferencia internacional</strong> a efectos del capítulo V del RGPD. No tenemos forma de prestar el servicio sin ese acceso, y preferimos decírtelo claro.</p>
           <p><strong>Lo que hacemos al respecto:</strong></p>
           <ul>
             <li><strong>Normalmente no entra nadie.</strong> Quien se conecta a tu servidor en el día a día es el sistema de despliegue automatizado. Un miembro de Code Flakes sólo entra cuando hay un problema que bloquea el servicio y no se puede resolver de otro modo. No hay accesos rutinarios a tus datos.</li>
             <li><strong>Siempre a través de una VPN cifrada</strong>, con punto de salida en Estados Unidos, donde Code Flakes LLC tiene su sede.</li>
-            <li><strong>Doble factor.</strong> Las cuentas con las que administramos la infraestructura —DigitalOcean, Cloudflare y GitHub— tienen activada la autenticación en dos pasos para todo el equipo.</li>
+            <li><strong>Doble factor.</strong> Las cuentas con las que administramos la infraestructura —DigitalOcean, Hetzner, Cloudflare y GitHub— tienen activada la autenticación en dos pasos para todo el equipo.</li>
             <li><strong>El trabajo se hace sobre el propio servidor.</strong> No se descargan ni se replican copias de la base de datos, de los archivos ni de las copias de seguridad a equipos locales.</li>
             <li><strong>Las actualizaciones no las instala una persona.</strong> Las ejecuta un sistema de despliegue automatizado (GitHub Actions, apartado 2), que se conecta a tu servidor, ejecuta allí las órdenes y no extrae copias de tus datos. Esa conexión parte de la infraestructura de GitHub en Estados Unidos y no pasa por la VPN.</li>
             <li><strong>Cifrado.</strong> Todo el tráfico viaja cifrado, y la base de datos y sus copias de seguridad están cifradas en reposo por el proveedor de alojamiento.</li>

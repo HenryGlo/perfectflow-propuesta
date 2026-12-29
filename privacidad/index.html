@@ -453,7 +453,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
     
     <h1 class="rv">Política de privacidad</h1>
     <p class="stand rv">PerfectFlow es un ERP/CRM modular para PYMEs desarrollado y operado por Code Flakes LLC. Esta política describe qué datos guarda y trata el sistema, incluidos los que usan sus integraciones de redes sociales para conectar cuentas, medir resultados, publicar y programar contenido, y gestionar las conversaciones con tus clientes, y cómo medimos, de forma agregada, el uso del propio servicio.</p>
-    <p class="meta rv">Última actualización: <time datetime="2026-10-27"><strong>27 de octubre de 2026</strong></time></p>
+    <p class="meta rv">Última actualización: <time datetime="2026-12-28"><strong>28 de diciembre de 2026</strong></time></p>
     
   </div>
 </section>
@@ -502,10 +502,10 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
             <li><strong>PerfectFlow Lite.</strong> Varias empresas se alojan en un mismo servidor y una misma base de datos. Los registros de cada empresa llevan un identificador propio, y el sistema filtra por él <em>toda</em> consulta de forma automática, de modo que cada empresa solo accede a sus propios datos. Cada una entra además por su propio subdominio.</li>
           </ul>
           <p>En ambos casos, los datos de tu empresa —incluidas las cuentas de redes sociales que conectes y las publicaciones que programes— quedan separados de los de cualquier otro cliente.</p>
-          <p>Esa instancia se despliega sobre infraestructura de <strong>DigitalOcean</strong>: servidores, un clúster de base de datos y un almacenamiento de objetos privado. <strong>La región se elige al contratar y no cambia después:</strong></p>
+          <p>Esa instancia se despliega sobre infraestructura de <strong>DigitalOcean</strong> y <strong>Hetzner Online GmbH</strong>: servidores de aplicación (en DigitalOcean o Hetzner), un clúster de base de datos gestionado y un almacenamiento de objetos privado (en DigitalOcean). <strong>La región se elige al contratar y no cambia después:</strong></p>
           <ul>
-            <li><strong>Clientes del Espacio Económico Europeo:</strong> toda la arquitectura —servidor, base de datos, almacenamiento y motor de automatizaciones— en <strong>Fráncfort (Alemania)</strong>, dentro del EEE.</li>
-            <li><strong>Resto de clientes:</strong> una región de <strong>Estados Unidos</strong>, la que mejor se ajuste a su ubicación entre las disponibles (hoy, Nueva York).</li>
+            <li><strong>Clientes del Espacio Económico Europeo:</strong> toda la arquitectura —servidor, base de datos, almacenamiento y motor de automatizaciones— en <strong>Alemania</strong> (Fráncfort en DigitalOcean y/o Falkenstein o Núremberg en Hetzner), dentro del EEE.</li>
+            <li><strong>Resto de clientes:</strong> una región de <strong>Estados Unidos</strong>, la que mejor se ajuste a su ubicación entre las disponibles (hoy, Nueva York en DigitalOcean o Ashburn, Virginia, en Hetzner).</li>
           </ul>
           <p>La región de tu instancia se fija al contratar, y puedes consultárnosla en cualquier momento. Los datos de una instancia no se replican ni se copian a la región de otra. Lo único que sale de tu instancia hacia la nuestra son los conteos y reportes técnicos del <a href="#uso-servicio">apartado 10</a>, que no contienen los datos de tu operación, y, si conectas Gmail, la autorización de Google, que pasa por nuestra instancia sin quedarse en ella (<a href="#google">apartado 4</a>).</p>
           <p>Las únicas excepciones son las integraciones con las redes sociales y con Gmail: CodeFlakes tiene <strong>una sola aplicación registrada en Meta, una en TikTok y una en Google</strong>, y todas las instancias conectan sus cuentas a través de ellas. Esas aplicaciones son el canal por el que se hacen las llamadas a las API; los datos que devuelven se guardan igualmente en la instancia de cada cliente.</p>
@@ -760,7 +760,8 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
                 <tr><th scope="col">Proveedor</th><th scope="col">Para qué</th><th scope="col">Dónde</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">DigitalOcean</th><td>Servidores, base de datos y almacenamiento de archivos</td><td>La región de tu instancia (UE o EE.UU.)</td></tr>
+                <tr><th scope="row">DigitalOcean</th><td>Servidores, base de datos gestionada y almacenamiento de archivos</td><td>La región de tu instancia (Alemania en el EEE, o EE.&nbsp;UU.)</td></tr>
+                <tr><th scope="row">Hetzner (Hetzner Online GmbH)</th><td>Servidores de aplicación y motor de automatizaciones (según la instancia)</td><td>La región de tu instancia (Alemania —Falkenstein o Núremberg— en el EEE, o EE.&nbsp;UU.)</td></tr>
                 <tr><th scope="row">Cloudflare</th><td>Resolución DNS del dominio hacia el servidor. Sin proxy: no interviene en el tráfico</td><td>Red global</td></tr>
                 <tr><th scope="row">GitHub</th><td>Repositorio del código y despliegue automatizado de las actualizaciones sobre el servidor. No aloja datos de tu instancia</td><td>Estados Unidos</td></tr>
               </tbody>
@@ -795,7 +796,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
           <p>Los miembros de Code Flakes que pueden acceder a esas instancias <strong>lo hacen desde fuera del Espacio Económico Europeo</strong>. Son miembros de la propia sociedad, no una empresa contratada; aun así, un acceso remoto de este tipo <strong>puede constituir una transferencia internacional</strong> a efectos del capítulo V del RGPD. Lo decimos con claridad porque no podemos prestar el servicio sin ese acceso.</p>
           <p>Las medidas que aplicamos: en el día a día no entra nadie —quien se conecta es el sistema de despliegue automatizado—; un miembro del equipo entra <strong>sólo cuando un problema bloquea el servicio</strong>, siempre <strong>a través de una VPN cifrada</strong> con salida en Estados Unidos, y el trabajo <strong>se ejecuta sobre el propio servidor</strong>, sin descargar copias a equipos locales. Las actualizaciones las instala un sistema de despliegue automatizado (GitHub Actions), que se conecta al servidor desde Estados Unidos, ejecuta allí las órdenes y no extrae copias.</p>
           <h4>Si tu empresa está en el Espacio Económico Europeo</h4>
-          <p>Tu instancia se aloja en <strong>Fráncfort (Alemania)</strong>, en la región <code>fra1</code> de DigitalOcean. Lo que sale de ella hacia Estados Unidos, y con qué garantía:</p>
+          <p>Tu instancia se aloja en <strong>Alemania</strong> (base de datos gestionada y archivos en Fráncfort, región <code>fra1</code> de DigitalOcean, y servidor de aplicación en Fráncfort en DigitalOcean o en Falkenstein/Núremberg en Hetzner Online GmbH, siempre dentro del EEE). Lo que sale de ella hacia Estados Unidos, y con qué garantía:</p>
           <ul>
             <li><strong>Code Flakes LLC</strong>: el acceso remoto de soporte descrito arriba; los reportes técnicos y los conteos agregados del <a href="#uso-servicio">apartado 10</a>, hacia nuestra instancia base en Nueva York; y, si conectas Gmail, la autorización de Google, que pasa por esa instancia sin quedarse en ella. Code Flakes LLC <strong>no está adherida</strong> al Marco de Privacidad de Datos UE-EE.&nbsp;UU.: el instrumento previsto son las <strong>Cláusulas Contractuales Tipo</strong> de la Comisión Europea —módulo 2 si tu empresa es responsable de los datos; módulo 3 si es a su vez encargada de otra—, que firmamos como anexo cuando nos lo pides, conforme a la cláusula 9 del acuerdo de encargo.</li>
             <li><strong>Google</strong>, si conectas Gmail o Google Workspace: los correos que envías desde esa cuenta. Google LLC está adherida al <strong>Marco de Privacidad de Datos UE-EE.&nbsp;UU.</strong> (<em>Data Privacy Framework</em>); la relación y sus garantías son las de tu contrato con Google.</li>
@@ -832,7 +833,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(96px + var(--safe-t))}
         <section id="seguridad">
           <h2>8. Seguridad</h2>
           <p>El acceso a PerfectFlow y las comunicaciones con las API de terceros viajan cifradas sobre HTTPS. <strong>Los tokens de autenticación de las integraciones con terceros se guardan cifrados en reposo.</strong> Cada instancia está aislada de las demás según la modalidad descrita en el apartado 2, y el acceso administrativo está limitado al personal de CodeFlakes que opera el servicio.</p>
-          <p>La base de datos y sus copias de seguridad están <strong>cifradas en reposo</strong> por el proveedor de alojamiento. El acceso al servidor se hace con clave criptográfica, no con contraseña; nuestro personal se conecta siempre a través de una VPN cifrada y sólo cuando es imprescindible, y las actualizaciones las aplica un sistema de despliegue automatizado. Las cuentas con las que administramos la infraestructura —DigitalOcean, Cloudflare y GitHub— usan autenticación en dos pasos.</p>
+          <p>La base de datos y sus copias de seguridad están <strong>cifradas en reposo</strong> por el proveedor de alojamiento. El acceso al servidor se hace con clave criptográfica, no con contraseña; nuestro personal se conecta siempre a través de una VPN cifrada y sólo cuando es imprescindible, y las actualizaciones las aplica un sistema de despliegue automatizado. Las cuentas con las que administramos la infraestructura —DigitalOcean, Hetzner, Cloudflare y GitHub— usan autenticación en dos pasos.</p>
           <p>Ningún sistema es infalible. Si detectamos una violación de seguridad que afecte a los datos de tu instancia te lo comunicaremos <strong>sin dilación indebida y conforme a las exigencias legales y contractuales aplicables</strong>, por correo a la dirección de contacto de tu cuenta, con la información que necesites para cumplir tus propias obligaciones de notificación.</p>
         </section>
 
